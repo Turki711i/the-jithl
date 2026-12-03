@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجِذْل | THE JITHL</title>
+<style>
+/* VOICE: هادئ، متحفي، فخم بلا بهرجة — كقاعة عرض خاصة لا متجر.
+   IDEA: المتجر يتصرف كمعرض منحوتات: قاعة خضراء معتمة، قواعد ترافرتين، بطاقة متحف لكل قطعة.
+   PICTURE: الفيديو السينمائي واقفًا كمنحوتة أمام اسم «الجِذْل» بحجم الجدار.
+   COLOUR+TYPE: أخضر الوادي #10241D، ترافرتين #ECE5D8، نحاس #B39062، رخام #141412 — ثمانية Serif Display للعناوين، ثمانية Sans للنص.
+   LAYOUT: أشرطة كاملة العرض تتناوب بين القاعة المعتمة والقواعد الفاتحة؛ معرض غير متماثل؛ صفحة قطعة بصورة ثابتة ونص متحفي. */
+@font-face{font-family:TSD;src:url(a/thmanyah-serif-display-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:TSD;src:url(a/thmanyah-serif-display-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:TSD;src:url(a/thmanyah-serif-display-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:TS;src:url(a/thmanyah-sans-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:TS;src:url(a/thmanyah-sans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:TS;src:url(a/thmanyah-sans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:TS;src:url(a/thmanyah-sans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--wadi:#10241D;--wadi2:#173328;--trav:#ECE5D8;--plinth:#E4DCCB;--brass:#B39062;--brass2:#D2B588;--ink:#1D1913;--mute:#6B6355;--marble:#141412;--line:rgba(29,25,19,.16);--lineD:rgba(236,229,216,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--trav);color:var(--ink);font:400 17px/1.75 TS,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:TSD,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}img,video{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--brass);background:var(--brass);color:var(--marble);text-decoration:none;font-weight:500;letter-spacing:.01em;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--brass2)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn.ghost:hover{background:var(--brass);border-color:var(--brass);color:var(--marble)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;background:transparent;color:inherit;border-color:currentColor}
+.ed{font-family:TS;font-weight:500;font-size:13px;letter-spacing:.08em;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.price{white-space:nowrap;font-feature-settings:"tnum"}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px);color:var(--trav);transition:background .35s,padding .35s}
+.top.solid{background:rgba(16,36,29,.94);backdrop-filter:blur(10px);padding-block:10px;border-bottom:1px solid var(--lineD)}
+.mark{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.mark b{font-family:TSD;font-weight:500;font-size:28px;line-height:1}
+.mark small{font-size:11px;letter-spacing:.32em;color:var(--brass2);direction:ltr}
+.nav{display:flex;gap:clamp(14px,2.4vw,34px);align-items:center}
+.nav a{text-decoration:none;font-size:15px;opacity:.85;padding:10px 0}.nav a:hover{opacity:1;color:var(--brass2)}
+.cartBtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--lineD);background:transparent;color:inherit}
+.cartBtn i{font-style:normal;min-width:22px;height:22px;border-radius:11px;background:var(--brass);color:var(--marble);font-size:12px;display:grid;place-items:center;font-weight:700}
+.menuBtn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--lineD);background:transparent;color:inherit}
+.mnav{display:none}
+@media(max-width:820px){.nav a{display:none}.mark small{display:none}.menuBtn{display:block}.nav{gap:8px}.cartBtn{padding:0 12px}
+.mnav{position:absolute;top:100%;inset-inline:0;background:rgba(16,36,29,.98);flex-direction:column;padding:8px max(5vw,18px) 18px;border-bottom:1px solid var(--lineD)}
+.mnav.on{display:flex}.mnav a{text-decoration:none;font-family:TSD;font-size:24px;padding:12px 0;border-top:1px solid var(--lineD)}
+.top{background:rgba(16,36,29,.9);backdrop-filter:blur(10px);padding-block:10px}}
+@media(max-width:380px){.cartBtn{font-size:0;gap:0}.cartBtn i{font-size:12px}}
+</style>
+<header class="top" id="top">
+  <a class="mark" href="#"><b>الجِذْل</b><small>THE JITHL</small></a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="#collection">المجموعة</a><a href="#meaning">الحكاية</a><a href="#craft">الصنعة</a><a href="#box">صندوق المقتني</a><a href="#visit">معاينة خاصة</a>
+    <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="mnav">القائمة</button>
+    <button class="cartBtn" id="cartOpen" aria-label="سلة الاقتناء">سلة الاقتناء <i id="cartCount">0</i></button>
+  </nav>
+  <div class="mnav" id="mnav"><a href="#collection">المجموعة</a><a href="#meaning">الحكاية</a><a href="#craft">الصنعة</a><a href="#box">صندوق المقتني</a><a href="#visit">معاينة خاصة</a></div>
+</header>
+
+<style>
+.hero{position:relative;min-height:100svh;background:radial-gradient(70% 90% at 22% 18%,#24493b 0%,#14302a 38%,var(--wadi) 62%,#09160f 100%);color:var(--trav);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,72px);overflow:hidden;padding:110px max(5vw,18px) 64px}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(to top,rgba(6,14,10,.75),transparent);pointer-events:none}
+.copy{position:relative;z-index:2;max-width:560px}
+.copy .k{font-size:15px;color:var(--brass2);margin:0 0 18px}
+.copy h1{font-weight:300;font-size:clamp(88px,12vw,188px);line-height:1.2;letter-spacing:-.01em}
+.copy .lat{display:block;font-size:12px;letter-spacing:.55em;color:var(--brass2);direction:ltr;text-align:right;margin:30px 0 30px}
+.copy p{margin:0 0 34px;font-size:clamp(17px,1.4vw,20px);color:rgba(236,229,216,.82);max-width:38ch}
+.copy .acts{display:flex;gap:14px;flex-wrap:wrap}
+.copy .acts .ghost{color:var(--trav);border-color:rgba(236,229,216,.4)}
+.scene{position:relative;z-index:1;height:min(86svh,820px);display:grid;place-items:end center;perspective:1700px;perspective-origin:50% 35%}
+.cone{position:absolute;top:-110px;left:50%;width:min(46vw,620px);height:110%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,226,170,.10),rgba(255,226,170,.025) 65%,transparent);clip-path:polygon(44% 0,56% 0,96% 100%,4% 100%);filter:blur(28px);pointer-events:none}
+.floor{position:absolute;bottom:2%;left:50%;width:min(40vw,520px);height:90px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(6px)}
+.sway{transform-style:preserve-3d;animation:sway 11s ease-in-out infinite;margin-bottom:5%}
+@keyframes sway{0%,100%{transform:rotateY(-4deg)}50%{transform:rotateY(4deg)}}
+.obj{--h:min(60svh,560px);--pw:calc(var(--h)*768/1344);--t:22px;--bw:calc(var(--pw) + 110px);--bh:80px;--bd:150px;--rx:6deg;--ry:-18deg;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .9s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;align-items:center}
+.panel{position:relative;width:var(--pw);height:var(--h);transform-style:preserve-3d}
+.panel>div{position:absolute}
+.fr{inset:0;transform:translateZ(calc(var(--t)/2));background:linear-gradient(135deg,#3b2414,#1e120a 60%,#2b190d);padding:12px;box-shadow:inset 0 0 0 1px rgba(210,181,136,.35)}
+.fr video{width:100%;height:100%;object-fit:cover;box-shadow:0 0 0 1px rgba(210,181,136,.55),inset 0 0 30px #000}
+.fr::after{content:"";position:absolute;inset:12px;background:linear-gradient(calc(110deg + var(--gl,0deg)),rgba(255,255,255,0) 30%,rgba(255,255,255,.13) 46%,rgba(255,255,255,0) 58%);pointer-events:none;mix-blend-mode:screen}
+.bk{inset:0;transform:translateZ(calc(var(--t)/-2)) rotateY(180deg);background:#140c06}
+.el,.er{top:0;height:100%;width:var(--t);background:linear-gradient(90deg,#160d06,#4a2d18 50%,#1a0f07)}
+.el{left:calc(var(--t)/-2);transform:rotateY(-90deg)}
+.er{right:calc(var(--t)/-2);transform:rotateY(90deg)}
+.et{left:0;top:calc(var(--t)/-2);width:100%;height:var(--t);transform:rotateX(90deg);background:linear-gradient(#5a3a20,#2a180b)}
+.play{position:absolute;z-index:3;bottom:24px;inset-inline-start:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(236,229,216,.45);background:rgba(16,36,29,.55);color:var(--trav);display:grid;place-items:center;backdrop-filter:blur(4px)}
+.base{position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d}
+.base>div,.panel>div{backface-visibility:hidden}
+.base>div{position:absolute;background-color:#151514;background-image:linear-gradient(118deg,transparent 31%,rgba(255,255,255,.14) 31.4%,transparent 32.5%),linear-gradient(72deg,transparent 58%,rgba(255,255,255,.08) 58.3%,transparent 59.6%),linear-gradient(160deg,transparent 70%,rgba(255,255,255,.1) 70.3%,transparent 71%)}
+.bf{inset:0;transform:translateZ(calc(var(--bd)/2));display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.bb{inset:0;transform:translateZ(calc(var(--bd)/-2)) rotateY(180deg)}
+.bt{left:0;top:calc(var(--bd)/-2);width:100%;height:var(--bd);transform:rotateX(90deg);background-color:#262624!important;box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
+.bl,.br{top:0;height:100%;width:var(--bd);background-color:#0c0c0b!important}
+.bl{left:calc(var(--bd)/-2);transform:rotateY(-90deg)}
+.br{right:calc(var(--bd)/-2);transform:rotateY(90deg)}
+.plate{display:inline-flex;gap:10px;align-items:baseline;padding:6px 16px;background:linear-gradient(135deg,#d9bd8c,#9c7a47 55%,#caa874);color:#2a1e0f;font-size:13px;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.plate .ed{font-size:11px}
+.intro{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px;text-align:center}.copy{margin-inline:auto}.copy p{margin-inline:auto}.copy .lat{text-align:center}.copy .acts{justify-content:center}.scene{height:auto;padding:30px 0 10px}.obj{--h:min(52svh,440px);--bd:140px;--bh:64px;--bw:calc(var(--pw) + 70px)}.cone{width:90vw}.floor{width:80vw}.copy .k{font-size:13px}.copy h1{font-size:96px}.copy .lat{margin:18px 0 22px}.copy .acts .btn{flex:1 1 200px}}
+</style>
+<section class="hero">
+  <div class="copy">
+    <p class="k">المجموعة الأولى · خمس منحوتات، لكلٍّ منها إصدار وحيد</p>
+    <h1>الجِذْل</h1>
+    <span class="lat">THE JITHL</span>
+    <p>منحوتات من جذورٍ عمّرت قرونًا في أرض الجزيرة العربية. لا قالب ولا تكرار؛ كل قطعة إصدارٌ وحيد لا يُصنع مثله.</p>
+    <div class="acts"><a class="btn" href="#collection">تصفّح المجموعة</a><a class="btn ghost" href="#mamar">حكاية «ممرّ الريح»</a></div>
+  </div>
+  <div class="scene" id="scene">
+    <div class="cone"></div><div class="floor"></div>
+    <div class="sway intro"><div class="obj" id="obj">
+      <div class="panel">
+        <div class="bk"></div><div class="el"></div><div class="er"></div><div class="et"></div>
+        <div class="fr"><video id="vid" src="a/hero.mp4" poster="a/poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="لقطات سينمائية لمنحوتة ممرّ الريح"></video>
+          <button class="play" id="playBtn" aria-label="إيقاف الفيديو مؤقتًا"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.2" height="12"/><rect x="8.8" y="1" width="3.2" height="12"/></svg></button></div>
+      </div>
+      <div class="base"><div class="bb"></div><div class="bl"></div><div class="br"></div><div class="bt"></div><div class="bf"><span class="plate">مَمَرّ الرِّيح<span class="ed">01 / 01</span></span></div></div>
+    </div></div>
+  </div>
+</section>
+
+<style>
+.meaning{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.dict{border-top:1px solid var(--ink);padding-top:22px}
+.dict h2{font-size:clamp(56px,8vw,104px);font-weight:300}
+.dict .pr{font-size:15px;color:var(--mute);margin:10px 0 0}
+.meaning .txt p{font-family:TSD;font-size:clamp(22px,2.3vw,30px);line-height:1.6;margin:0 0 22px;font-weight:300}
+.meaning .txt p.s{font-family:TS;font-size:17px;line-height:1.85;color:var(--mute);max-width:60ch}
+@media(max-width:800px){.meaning{grid-template-columns:1fr}}
+</style>
+<section class="band" id="meaning">
+  <div class="wrap meaning">
+    <div class="dict"><h2>جِذْل</h2><p class="pr">اسم. أصلُ الشجرة الباقي في الأرض بعد أن يذهب فرعها.</p></div>
+    <div class="txt">
+      <p>نبحث عمّا تبقّى حين يرحل كل شيء: الأصل الذي صمد أمام الريح والسيل والشمس، حتى صار شكله سجلًّا لكل ما مرّ عليه.</p>
+      <p class="s">لا نقطع شجرةً حيّة. نجمع الجذور التي كشفتها السيول أو أسقطها العمر، من الأودية والجبال وأطراف الرمال، ونحتفظ بتكوينها كما صنعته الطبيعة. عملنا في المشغل هو الإصغاء: تجفيفٌ بطيء في الظل، وصقلٌ يدوي يوقظ العروق، وزيتٌ طبيعي يحفظها، ثم قاعدة من الرخام الأسود تمنحها الوقوف.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.colHead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.colHead h2{font-size:clamp(36px,4.6vw,56px)}
+.colHead p{margin:0;max-width:44ch;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+.piece{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;cursor:pointer}
+.piece .ph{position:relative;background:var(--plinth);overflow:hidden;flex:1;display:grid;place-items:center}
+.piece img{mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.piece:hover img{transform:scale(1.04)}
+.piece .lab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 2px 4px;border-bottom:1px solid var(--line)}
+.piece h3{font-size:clamp(24px,2.2vw,30px)}
+.piece .meta{font-size:14px;color:var(--mute);padding:6px 2px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.piece .tag{position:absolute;top:14px;inset-inline-start:14px;background:var(--wadi);color:var(--trav);font-size:12px;padding:5px 12px}
+.p0{grid-column:span 7;grid-row:span 2}.p0 .ph{aspect-ratio:auto;min-height:620px}
+.p1,.p2{grid-column:span 5}.p1 .ph,.p2 .ph{aspect-ratio:5/4}
+.p3{grid-column:span 4}.p3 .ph{aspect-ratio:3/4}
+.p4{grid-column:span 8}.p4 .ph{aspect-ratio:auto;height:100%;min-height:360px}
+@media(max-width:600px){.gal{gap:28px 12px}.p1,.p2{grid-column:span 6!important}.p1 .ph,.p2 .ph{aspect-ratio:3/4!important}.p1 h3,.p2 h3{font-size:21px}.p1 .meta,.p2 .meta{font-size:12px;flex-direction:column;gap:0}}
+@media(max-width:900px){.p0,.p1,.p2,.p3,.p4{grid-column:span 12;grid-row:auto}.p0 .ph{min-height:0;aspect-ratio:4/5}.p4 .ph{min-height:0;aspect-ratio:4/3}}
+@media(min-width:600px) and (max-width:900px){.p1,.p2,.p3{grid-column:span 6}.p1 .ph,.p2 .ph,.p3 .ph{aspect-ratio:4/5}.p3{grid-column:span 12}.p3 .ph{aspect-ratio:16/10}}
+</style>
+<section class="band" id="collection" style="padding-top:0">
+  <div class="wrap">
+    <div class="colHead">
+      <h2>المجموعة الأولى</h2>
+      <p>خمس منحوتات من خمس بقاع في المملكة. لكل منها اسم وحكاية وشهادة أصل، ولا تُكرَّر أيٌّ منها.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="note" style="margin-top:22px">موقع تجريبي: الأسعار والأبعاد ومواقع المصدر نماذج للعرض. الأسعار شاملة ضريبة القيمة المضافة.</p>
+  </div>
+</section>
+
+<style>
+.atm{position:relative;min-height:min(78svh,720px);background:#0d1d17 url(a/atm1.jpg) center/cover;color:var(--trav);display:flex;align-items:flex-end}
+.atm::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,24,19,.9),rgba(10,24,19,0) 60%)}
+.atm .q{position:relative;padding:clamp(28px,5vw,72px) max(5vw,18px);max-width:900px}
+.atm blockquote{margin:0;font-family:TSD;font-weight:300;font-size:clamp(28px,3.6vw,48px);line-height:1.3}
+.atm cite{display:block;margin-top:16px;font-style:normal;font-size:14px;color:var(--brass2)}
+</style>
+<section class="atm" aria-label="المجموعة في قاعة العرض">
+  <div class="q"><blockquote>الريح والسيل والزمن نحتوا كل شيء. نحن فقط أوقفنا الحكاية في لحظتها الأجمل.</blockquote><cite>من دفتر المشغل</cite></div>
+</section>
+
+<style>
+#craft{background:var(--wadi);color:var(--trav)}
+.craft{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:center}
+.craft h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:18px}
+.craft .lead{color:rgba(236,229,216,.75);margin:0 0 34px;max-width:46ch}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--lineD);counter-increment:s}
+.steps li::before{content:counter(s);font-family:TSD;font-size:34px;line-height:1;color:var(--brass2)}
+.steps b{display:block;font-family:TSD;font-weight:400;font-size:22px;margin-bottom:4px}
+.steps span{color:rgba(236,229,216,.72);font-size:16px}
+.craft figure{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.craft figure img{width:100%;height:100%;object-fit:cover}
+.craft figure .w{grid-column:span 2;aspect-ratio:16/8}
+.craft figure .t{aspect-ratio:3/4}
+@media(max-width:860px){.craft{grid-template-columns:1fr}}
+</style>
+<section class="band" id="craft">
+  <div class="wrap craft">
+    <div>
+      <h2>من الوادي إلى المشغل</h2>
+      <p class="lead">تمر كل قطعة بخمس مراحل قد تستغرق أكثر من عام. لا نستعجل الخشب؛ فما صنعته قرون لا يُنهى في أسابيع.</p>
+      <ol class="steps">
+        <li><div><b>الاستخراج</b><span>نُخرج الجذر كاملًا من موضعه دون أن نمس تكوينه، ونوثّق المكان والتاريخ في سجل القطعة.</span></div></li>
+        <li><div><b>التجفيف في الظل</b><span>من ثمانية إلى اثني عشر شهرًا في غرفة مظللة جيدة التهوية، حتى يستقر الخشب ولا يتشقق.</span></div></li>
+        <li><div><b>التنظيف والصقل اليدوي</b><span>إزالة الألياف الميتة بأدوات يدوية، ثم صقلٌ على مراحل متدرجة يكشف العروق الذهبية الداكنة.</span></div></li>
+        <li><div><b>الزيت الطبيعي</b><span>طبقات متتالية من زيت طبيعي تتشربها المسام، تمنح اللمعة العميقة وتحمي الخشب لعقود.</span></div></li>
+        <li><div><b>التثبيت على الرخام</b><span>قاعدة من الرخام الأسود المعرّق، تُقطع وتُوزن لكل قطعة على حدة لتحفظ توازنها الأصلي.</span></div></li>
+      </ol>
+    </div>
+    <figure>
+      <img class="w" src="a/atm2.jpg" alt="منحوتة «جناح» فوق طاولة من الحجر في قاعة خضراء" loading="lazy">
+      <img class="t" src="a/atm3.jpg" alt="منحوتة «مدار» الكروية على قاعدة من الترافرتين" loading="lazy">
+      <img class="t" src="a/poster.jpg" alt="تفاصيل العروق في خشب منحوتة «ممر الريح»" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<style>
+#box{background:var(--marble);color:var(--trav)}
+.boxg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,90px);align-items:center}
+.boxg img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.boxg h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:16px}
+.boxg p{color:rgba(236,229,216,.72);margin:0 0 26px}
+.inc{list-style:none;margin:0;padding:0}
+.inc li{display:flex;gap:16px;padding:15px 0;border-top:1px solid var(--lineD)}
+.inc li b{flex:0 0 150px;font-weight:500;color:var(--brass2)}
+.inc li span{color:rgba(236,229,216,.8);font-size:16px}
+@media(max-width:860px){.boxg{grid-template-columns:1fr}.inc li{flex-direction:column;gap:2px}.inc li b{flex:none}}
+</style>
+<section class="band" id="box">
+  <div class="wrap boxg">
+    <img src="a/box.jpg" alt="صندوق المقتني الأسود مفتوحًا وفيه المنحوتة وشهادة مختومة ولوحة نحاسية وقارورة زيت" loading="lazy">
+    <div>
+      <h2>صندوق المقتني</h2>
+      <p>تصل كل منحوتة في صندوق مبطّن بالمخمل الأسود، مصمم على مقاسها، يحمل ما تحتاجه لتعيش معك أجيالًا.</p>
+      <ul class="inc">
+        <li><b>شهادة الأصل</b><span>في ظرف مختوم بالشمع: اسم القطعة، موقع المصدر، تاريخ الاستخراج، وتوقيع الحِرفي.</span></li>
+        <li><b>لوحة نحاسية</b><span>محفور عليها اسم المنحوتة ورقم إصدارها، تُثبَّت على القاعدة أو بجوارها.</span></li>
+        <li><b>زيت العناية</b><span>من الزيت الطبيعي نفسه المستخدم في الصقل، يكفي للعناية بها عامًا كاملًا.</span></li>
+        <li><b>منديل الصقل</b><span>قماش ناعم لإزالة الغبار دون خدش اللمعة.</span></li>
+        <li><b>التوصيل</b><span>شحن مؤمَّن مجاني داخل المملكة، يسلّمه فريقنا يدويًا ويُركّب القطعة في مكانها.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px)}
+.visit h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:16px}
+.visit .d p{color:var(--mute);margin:0 0 14px;max-width:44ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+label.f{grid-column:span 2}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 2px;min-height:46px;border-radius:0}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 1px 0 var(--brass)}
+.ok{grid-column:span 2;padding:18px 20px;background:var(--wadi);color:var(--trav);display:none}
+.ok.on{display:block}
+@media(max-width:800px){.visit{grid-template-columns:1fr}form{grid-template-columns:1fr}label.f,.ok{grid-column:auto}}
+</style>
+<section class="band" id="visit">
+  <div class="wrap visit">
+    <div class="d">
+      <h2>معاينة خاصة</h2>
+      <p>نستقبل المقتنين في المشغل بموعد مسبق، أو نحضر القطعة إلى منزلك أو مكتبك داخل المدن الرئيسية لتراها في مكانها قبل أن تقرر.</p>
+      <p>ونقبل طلبات التكليف: أخبرنا بالمساحة والطابع، ونبحث لك عن جذر يناسبها.</p>
+    </div>
+    <form id="visitForm" novalidate>
+      <label>الاسم<input name="n" id="vn" required autocomplete="name"></label>
+      <label>رقم الجوال<input name="p" id="vp" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"></label>
+      <label>المدينة<select id="vc"><option>الرياض</option><option>جدة</option><option>الدمام والخبر</option><option>نجران</option><option>أبها</option><option>مدينة أخرى</option></select></label>
+      <label>القطعة<select id="vs"></select></label>
+      <label class="f">ملاحظات<textarea id="vm" placeholder="المساحة، الموعد المناسب، أو فكرة لتكليف خاص"></textarea></label>
+      <div class="f" style="grid-column:1/-1"><button class="btn" type="submit" style="background:var(--wadi);border-color:var(--wadi);color:var(--trav)">طلب موعد معاينة</button></div>
+      <div class="ok" id="visitOk" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--wadi);color:var(--trav);padding:clamp(48px,6vw,80px) max(5vw,18px) 28px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;align-items:start}
+.ft .big{font-family:TSD;font-weight:300;font-size:clamp(64px,10vw,140px);line-height:.9}
+.ft .big small{display:block;font-family:TS;font-size:12px;letter-spacing:.5em;color:var(--brass2);margin-top:30px;direction:ltr;text-align:right}
+.ft h4{margin:0 0 12px;font-weight:500;color:var(--brass2);font-size:15px}
+.ft ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:2.1;color:rgba(236,229,216,.78)}
+.ft a{text-decoration:none}.ft a:hover{color:var(--brass2)}
+.legal{margin-top:48px;padding-top:20px;border-top:1px solid var(--lineD);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(236,229,216,.55)}
+@media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:span 2}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="big">الجِذْل<small>THE JITHL</small></div>
+      <div><h4>المتجر</h4><ul><li><a href="#collection">المجموعة الأولى</a></li><li><a href="#box">صندوق المقتني</a></li><li><a href="#visit">معاينة خاصة وتكليف</a></li></ul></div>
+      <div><h4>المشغل</h4><ul><li>المملكة العربية السعودية</li><li>بموعد مسبق</li><li dir="ltr" style="text-align:right">hello@thejithl.sa</li></ul></div>
+    </div>
+    <div class="legal"><span>© ٢٠٢٦ الجِذْل. جميع الحقوق محفوظة.</span><span>موقع تجريبي للعرض — لا تتم فيه عمليات بيع أو دفع حقيقية.</span></div>
+  </div>
+</footer>
+
+<style>
+.pv{position:fixed;inset:0;z-index:60;background:var(--trav);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .45s,visibility 0s .45s}
+.pv.on{visibility:visible;opacity:1;transition:opacity .45s}
+.pvBar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,18px);background:rgba(236,229,216,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.pvBar button,.pvBar a{min-height:44px;background:none;border:0;color:var(--ink);text-decoration:none;font-size:15px;display:flex;align-items:center;gap:8px;padding:0 4px}
+.pvG{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);max-width:1400px;margin-inline:auto}
+.pvImg{position:sticky;top:69px;height:calc(100svh - 69px);background:var(--plinth);display:grid;place-items:center;padding:4vw}
+.pvImg img{mix-blend-mode:multiply;max-height:100%;width:auto;object-fit:contain}
+.pvTx{padding:clamp(32px,5vw,72px) max(5vw,18px) 80px}
+.pvTx .ed{color:var(--brass);display:block;margin-bottom:14px}
+.pvTx h1{font-size:clamp(48px,6vw,84px);font-weight:300;margin-bottom:10px}
+.pvTx .sub{color:var(--mute);margin:0 0 26px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-block:1px solid var(--line);margin-bottom:40px}
+.buy .price{font-family:TSD;font-size:32px}
+.buy .price small{font-family:TS;font-size:14px;color:var(--mute);margin-inline-start:6px}
+.story h2,.specs h2{font-size:26px;margin:0 0 16px}
+.story p{font-family:TSD;font-weight:300;font-size:20px;line-height:1.95;margin:0 0 20px;max-width:62ch}
+.story p:first-of-type::first-letter{font-size:1.15em;color:var(--brass)}
+.specs{margin-top:44px}
+.specs dl{display:grid;grid-template-columns:auto 1fr;margin:0}
+.specs dt,.specs dd{padding:13px 0;border-top:1px solid var(--line);margin:0}
+.specs dt{color:var(--mute);padding-inline-end:28px;font-size:15px}
+.tl{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.tl li{position:relative;padding:0 30px 18px 0;font-size:16px}
+.tl li::before{content:"";position:absolute;right:5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--brass)}
+.tl li::after{content:"";position:absolute;right:9px;top:22px;bottom:2px;width:1px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl b{font-weight:500}
+.nextP{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:56px;padding:26px;background:var(--wadi);color:var(--trav);text-decoration:none}
+.nextP span{font-size:14px;color:var(--brass2)}.nextP b{font-family:TSD;font-weight:400;font-size:30px;display:block}
+.nextP img{width:90px;height:90px;object-fit:contain;background:var(--plinth);mix-blend-mode:normal}
+@media(max-width:900px){.pvG{grid-template-columns:1fr}.pvImg{position:relative;top:0;height:auto;aspect-ratio:1/1;max-height:58svh;padding:6vw}.pvImg img{height:100%}
+.pvTx{padding-bottom:110px}.buy{flex-wrap:nowrap;position:fixed;inset:auto 0 0;z-index:65;background:var(--trav);margin:0;padding:12px max(5vw,18px) calc(12px + env(safe-area-inset-bottom));border-bottom:0;box-shadow:0 -10px 24px rgba(29,25,19,.08)}
+.buy .price{font-size:24px}.buy .btn{padding:0 18px}.story p{font-size:18px}.specs dl{grid-template-columns:1fr}.specs dt{padding-bottom:0;border-top:1px solid var(--line)}.specs dd{border-top:0;padding-top:2px}.nextP b{font-size:24px}}
+</style>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvName">
+  <div class="pvBar"><button id="pvBack">‹ العودة إلى المجموعة</button><button class="cartBtn" style="border-color:var(--line)" id="cartOpen2">سلة الاقتناء <i id="cartCount2">0</i></button></div>
+  <div class="pvG" id="pvBody"></div>
+</div>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(10,24,19,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .3s}
+.drawer{position:fixed;z-index:71;top:0;bottom:0;left:0;width:min(460px,100vw);background:var(--trav);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:28px}
+.dh button{width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--ink)}
+.db{flex:1;overflow-y:auto;padding:8px 24px}
+.ci{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci img{width:84px;height:100px;object-fit:contain;background:var(--plinth);mix-blend-mode:multiply}
+.ci b{font-family:TSD;font-weight:400;font-size:22px;display:block}
+.ci small{color:var(--mute);font-size:13px}
+.ci button{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px;font-size:14px}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+.df{padding:20px 24px 24px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;padding:4px 0;font-size:15px}
+.row.t{font-family:TSD;font-size:24px;padding-top:10px}
+.df .btn{width:100%;margin-top:16px;background:var(--wadi);border-color:var(--wadi);color:var(--trav)}
+.co{display:none;gap:14px;margin-top:6px}.co.on{display:grid}
+.co input{width:100%}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="سلة الاقتناء">
+  <div class="dh"><h2>سلة الاقتناء</h2><button id="cartClose" aria-label="إغلاق السلة">×</button></div>
+  <div class="db" id="cartList"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+
+<script>
+{
+const P=[
+{id:"mamar",name:"مَمَرّ الرِّيح",img:"a/mamar.jpg",wood:"خشب السِّدر الجبلي",origin:"جبال حِسمى، شمال غرب المملكة",age:"أكثر من قرنين",dim:"٧٢ × ٣٨ × ٢٤ سم",w:"٩٫٤ كغ",base:"رخام أسود معرّق، ٣٠ × ٢٢ × ٤ سم",price:1849,dry:"تسعة أشهر",polish:"ست مراحل",oil:"سبع طبقات",short:"جذرٌ نحتت الرياح قلبه على هيئة موجات متداخلة",
+story:["على حافة جرفٍ صخري شاهق يطلّ على وادٍ سحيق في شمال الجزيرة العربية، صمد هذا الجذر المعمّر لأكثر من قرنين متشبثًا بشقٍّ ضيق في الصخر الجيري.","لم تكن الرياح الموسمية العاتية التي تعبر الممر الجبلي تمرّ بجانبه فحسب، بل كانت تخترقه؛ عامًا بعد عام، نحتت حبيبات الرمل التي تحملها العواصف قلب الجذر من الداخل، فجرّدت أليافه اللينة وتركت فقط القلب الخشبي الأكثر صلابة والتواءً، متجمدًا على هيئة موجاتٍ متداخلة تحاكي حركة الهواء الذي شقّ طريقه عبرها.","وبعد سيول شتاءٍ جارف كشفت عن تلافيفه المدفونة في الطمي الأحمر، استُخرجت الكتلة كاملة دون أن يُمسّ تكوينها الفطري. نُقلت إلى المشغل لتخضع لشهورٍ من التجفيف البطيء في الظل، ثم صُقلت يدويًا عبر مراحل دقيقة لإيقاظ عروقها الذهبية الداكنة وطلائها بطبقات متتالية من الزيت الطبيعي اللامع، قبل أن تُثبّت فوق قاعدة من الرخام الأسود المعرّق لتبقى شاهدًا صامتًا على لحظة التقاء صلابة الأرض بعنف الريح."]},
+{id:"madar",name:"مَدار",img:"a/madar.jpg",wood:"عقدة جذر من شجرة العرعر",origin:"جبال السروات، عسير",age:"قرابة ثلاثة قرون",dim:"٤٦ × ٤٤ × ٤٤ سم",w:"١١٫٢ كغ",base:"رخام أسود معرّق، ٣٤ × ٣٤ × ٥ سم",price:2199,dry:"ثمانية أشهر",polish:"سبع مراحل",oil:"ثماني طبقات",short:"كرةٌ من عروقٍ متشابكة حول فراغاتٍ كالمدارات",
+story:["في أعالي جبال السروات، حيث يلتفّ الضباب حول أشجار العرعر كل صباح، نمت على جذع شجرةٍ عمرها قرابة ثلاثة قرون عقدةٌ كثيفة؛ ندبةٌ قديمة التأمت مرةً بعد مرة حتى صارت كتلةً مستديرة من الألياف المتشابكة.","حين أسقطت صاعقةٌ الشجرة، بقيت العقدة مدفونة في التربة الرطبة عقودًا. تآكلت الأنسجة الطرية بين الألياف، وبقيت الشبكة الصلبة وحدها: عروقٌ تلتفّ حول فراغاتٍ متتالية كأنها مداراتٌ لأجرامٍ لا تُرى.","استغرق تنظيفها من الداخل وحده سبعة أسابيع بأدوات يدوية دقيقة، ثم جُففت في الظل ثمانية أشهر قبل أن تُصقل وتُشبع بالزيت حتى استيقظ لون العسل في عروقها. ترتكز اليوم على نقطةٍ واحدة فوق قاعدتها الرخامية، فتبدو كأنها تدور حول نفسها في سكون."]},
+{id:"qaws",name:"قَوس الحكاية",img:"a/qaws.jpg",wood:"أصل شجرة سِدر",origin:"ضفاف وادي نجران",age:"قرابة قرنين",dim:"٦٨ × ٤٢ × ٢٢ سم",w:"٨٫١ كغ",base:"رخام أسود معرّق، ٣٢ × ٢٠ × ٤ سم",price:1299,dry:"عشرة أشهر",polish:"خمس مراحل",oil:"ست طبقات",short:"انحناءةٌ واحدة لاحقت الماء جيلًا بعد جيل",
+story:["على ضفة وادي نجران، كانت سدرةٌ معمّرة تميل كل عام قليلًا نحو مجرى الماء. لم يكن الميل ضعفًا؛ كانت جذورها تلاحق الرطوبة تحت الرمل جيلًا بعد جيل، فانحنى أصلها على هيئة قوسٍ يسأل ولا ينتظر جوابًا.","جرفت سيولُ أحد المواسم الضفةَ، فانكشف الأصل كاملًا: التواءةٌ واحدة متصلة، تتخللها نتوءاتٌ صغيرة هي مواضع أغصانٍ قديمة سقطت وبقي أثرها في الخشب كعُقدٍ داكنة.","تُرك القوس على حاله، ولم يُقطع منه إلا ما أتلفه الماء. جُفف عشرة أشهر، وصُقلت نتوءاته بعناية تحفظ خشونتها الأولى، بينما لُمّعت انحناءته الكبرى حتى تلتقط الضوء. هو أقرب قطع المجموعة إلى علامة استفهام، ولعل هذا سرّ اسمه: كل من يراه يبدأ بسؤالٍ عن حكايته."]},
+{id:"shumukh",name:"شُموخ",img:"a/shumukh.jpg",wood:"جذع زيتون معمّر",origin:"بساتين الجوف",age:"نحو مئتين وخمسين عامًا",dim:"٨١ × ٣٦ × ٢٦ سم",w:"٩٫٨ كغ",base:"رخام أسود معرّق، ٣٠ × ٢٤ × ٤ سم",price:699,dry:"اثنا عشر شهرًا",polish:"سبع مراحل",oil:"سبع طبقات",short:"جذعٌ يصعد ملتويًا كأنه يشق الهواء",
+story:["في بساتين الجوف القديمة، عاشت شجرة زيتون أكثر من مئتين وخمسين عامًا، وشهدت تحوّل الواحة من حقولٍ صغيرة إلى مزارع ممتدة. حين شاخت وتوقفت عن الإثمار، بقي جذعها واقفًا كما هو، ملتويًا في صعوده كأنه يشق الهواء نحو الأعلى.","الزيتون يلتفّ وهو ينمو؛ كل حلقةٍ في خشبه تدور قليلًا على سابقتها، ولهذا تتصاعد عروقه في خطوطٍ لولبية بين الذهبي والبني الداكن. الشقوق العميقة في الجذع لم تُملأ، بل نُظّفت وتُركت لتكشف طبقات الخشب الداخلية.","جُفف الجذع اثني عشر شهرًا، فخشب الزيتون كثيفٌ بطيء الجفاف، ثم صُقل على سبع مراحل. ووقفته على القاعدة الرخامية تحفظ الزاوية نفسها التي كان يقف بها في البستان."]},
+{id:"janah",name:"جَناح",img:"a/janah.jpg",wood:"جذر شجرة أثل",origin:"أطراف الربع الخالي، شرورة",age:"عقود طويلة لا يُعرف مداها",dim:"٣٤ × ٩٦ × ٢٨ سم",w:"١٢٫٦ كغ",base:"رخام أسود معرّق، ٥٨ × ١٤ × ٣ سم",price:1549,dry:"تسعة أشهر",polish:"ست مراحل",oil:"ثماني طبقات",reserved:true,short:"جذرٌ أفقي امتد تحت الرمل كجناحين مفتوحين",
+story:["على أطراف الربع الخالي قرب شرورة، تنمو أشجار الأثل في مواجهة الكثبان، وتمدّ جذورها أفقيًا تحت الرمل لتثبت أمام الرياح. هذا الجذر امتد هكذا عقودًا طويلة، متفرعًا في كل اتجاه كجناحين مفتوحين.","حين زحفت الكثبان ثم انحسرت، انكشف الجذر فوق سطح الرمل، فصقلته الشمس والرمل سنواتٍ قبل أن يُعثر عليه. حوافّه المتموجة ليست من صنع يد؛ إنها ما تركته الريح حين مرّت عليه آلاف المرات.","هو أكبر قطع المجموعة وأثقلها؛ احتاج نقله إلى فريقٍ كامل، وجُفف تسعة أشهر، ثم صُقل سطحه العلوي حتى صارت عروقه أشبه بخريطة كثبانٍ مرسومة على الخشب. يُعرض أفقيًا، ويحتاج سطحًا عريضًا يليق بامتداده."]}
+];
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString("ar-SA")+" ر.س";
+const byId=id=>P.find(p=>p.id===id);
+let cart=[];try{cart=JSON.parse(localStorage.getItem("jithl-cart")||"[]").filter(id=>byId(id)&&!byId(id).reserved)}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("jithl-cart",JSON.stringify(cart))}catch(e){}};
+
+$("#gal").innerHTML=P.map((p,i)=>`<a class="piece p${i}" href="#${p.id}" aria-label="${p.name}">
+ <div class="ph">${p.reserved?'<span class="tag">محجوزة لمقتنٍ</span>':''}<img src="${p.img}" alt="منحوتة ${p.name}" ${i?'loading="lazy"':''}></div>
+ <div class="lab"><h3>${p.name}</h3><span class="ed">01 / 01</span></div>
+ <div class="meta"><span>${p.wood} · ${p.origin.split("،")[0]}</span><span class="price">${fmt(p.price)}</span></div></a>`).join("");
+$("#vs").innerHTML=P.map(p=>`<option>${p.name}</option>`).join("")+"<option>تكليف خاص</option>";
+
+const btnFor=p=>p.reserved?`<button class="btn" disabled>محجوزة لمقتنٍ</button>`:cart.includes(p.id)?`<button class="btn ghost" data-open-cart>في سلة الاقتناء · عرض السلة</button>`:`<button class="btn" data-add="${p.id}">أضف إلى سلة الاقتناء</button>`;
+function renderPV(p){
+ const i=P.indexOf(p),n=P[(i+1)%P.length];
+ $("#pvBody").innerHTML=`<div class="pvImg"><img src="${p.img}" alt="منحوتة ${p.name}"></div>
+ <div class="pvTx"><span class="ed">إصدار وحيد · 01 / 01</span><h1 id="pvName">${p.name}</h1><p class="sub">${p.short}</p>
+ <div class="buy"><span class="price">${fmt(p.price)}<small>شامل الضريبة</small></span><span id="buyBtn">${btnFor(p)}</span></div>
+ <div class="story"><h2>الحكاية</h2>${p.story.map(s=>`<p>${s}</p>`).join("")}</div>
+ <div class="specs"><h2>بطاقة القطعة</h2><dl><dt>الخشب</dt><dd>${p.wood}</dd><dt>موقع المصدر</dt><dd>${p.origin}</dd><dt>العمر التقديري</dt><dd>${p.age}</dd><dt>الأبعاد (ارتفاع × عرض × عمق)</dt><dd>${p.dim}</dd><dt>الوزن مع القاعدة</dt><dd>${p.w}</dd><dt>القاعدة</dt><dd>${p.base}</dd><dt>الإصدار</dt><dd>قطعة وحيدة، مرفقة بشهادة أصل موقّعة</dd></dl></div>
+ <div class="specs"><h2>رحلتها في المشغل</h2><ol class="tl"><li><b>الاستخراج</b> كاملةً من موضعها في ${p.origin.split("،")[0]}</li><li><b>التجفيف في الظل</b> ${p.dry}</li><li><b>الصقل اليدوي</b> على ${p.polish}</li><li><b>الزيت الطبيعي</b> ${p.oil}</li><li><b>التثبيت</b> على قاعدة من الرخام الأسود المعرّق</li></ol></div>
+ <a class="nextP" href="#${n.id}"><div><span>القطعة التالية</span><b>${n.name}</b></div><img src="${n.img}" alt=""></a>
+ <p class="note" style="margin-top:20px">بيانات تجريبية للعرض.</p></div>`;
+}
+let lastScroll=0;
+function route(){
+ const p=byId(location.hash.slice(1));
+ if(p){if(!$("#pv").classList.contains("on"))lastScroll=scrollY;renderPV(p);$("#pv").classList.add("on");$("#pv").scrollTop=0;document.body.style.overflow="hidden";document.title=p.name+" | الجِذْل";setTimeout(()=>$("#pvBack").focus(),50)}
+ else if($("#pv").classList.contains("on")){$("#pv").classList.remove("on");document.body.style.overflow="";document.title="الجِذْل | THE JITHL"}
+}
+const closePV=()=>{if(byId(location.hash.slice(1))){history.pushState(null,"",location.pathname+location.search+"#collection");route();document.getElementById("collection").scrollIntoView()}};
+$("#pvBack").onclick=closePV;
+addEventListener("hashchange",route);
+
+function renderCart(){
+ const items=cart.map(byId),tot=items.reduce((a,p)=>a+p.price,0);
+ $("#cartCount").textContent=$("#cartCount2").textContent=items.length.toLocaleString("ar-SA");
+ $("#cartList").innerHTML=items.length?items.map(p=>`<div class="ci"><img src="${p.img}" alt=""><div><b>${p.name}</b><small>${p.wood} · <span class="ed">01 / 01</span></small></div><div style="text-align:left"><div class="price">${fmt(p.price)}</div><button data-rm="${p.id}">إزالة</button></div></div>`).join(""):`<div class="empty">السلة فارغة.<br>اختر قطعة من المجموعة لتبدأ.</div>`;
+ $("#cartFoot").innerHTML=items.length?`<div class="row"><span>المجموع</span><span class="price">${fmt(tot)}</span></div><div class="row"><span>الشحن المؤمَّن والتركيب</span><span>مجاني</span></div><div class="row t"><span>الإجمالي</span><span class="price">${fmt(tot)}</span></div>
+ <form class="co" id="co"><input id="cn" placeholder="الاسم الكامل" required autocomplete="name"><input id="cp" placeholder="رقم الجوال" required inputmode="tel" dir="ltr" style="text-align:right"><input id="cc" placeholder="المدينة والحي" required></form>
+ <button class="btn" id="coBtn">متابعة طلب الاقتناء</button><p class="note" id="coMsg" style="margin:12px 0 0">موقع تجريبي: لا تُطلب بيانات دفع ولا تتم أي عملية شراء.</p>`:"";
+ const p=byId(location.hash.slice(1));if(p&&$("#buyBtn"))$("#buyBtn").innerHTML=btnFor(p);
+}
+const openCart=()=>{$("#drawer").classList.add("on");$("#scrim").classList.add("on");setTimeout(()=>$("#cartClose").focus(),50)};
+const closeCart=()=>{$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")};
+$("#cartOpen").onclick=$("#cartOpen2").onclick=openCart;$("#cartClose").onclick=$("#scrim").onclick=closeCart;
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]"),r=e.target.closest("[data-rm]"),o=e.target.closest("[data-open-cart]");
+ if(a){const id=a.dataset.add;if(!cart.includes(id))cart.push(id);save();renderCart();openCart()}
+ if(r){cart=cart.filter(x=>x!==r.dataset.rm);save();renderCart()}
+ if(o)openCart();
+ if(e.target.id==="coBtn"){const f=$("#co");
+  if(!f.classList.contains("on")){f.classList.add("on");e.target.textContent="إرسال طلب الاقتناء";$("#cn").focus();return}
+  const miss=["#cn","#cp","#cc"].find(s=>!$(s).value.trim());
+  if(miss){$("#coMsg").textContent="أكمل الاسم ورقم الجوال والمدينة لإرسال الطلب.";$(miss).focus();return}
+  const nm=$("#cn").value.trim();cart=[];save();renderCart();
+  $("#cartList").innerHTML="";const d=document.createElement("div");d.className="empty";d.textContent="أُرسل طلب الاقتناء، شكرًا "+nm+". سيتواصل معك أحد أفراد المشغل خلال يوم عمل لتأكيد موعد التسليم. (هذا موقع تجريبي ولم يُرسل أي طلب فعلي.)";$("#cartList").appendChild(d)}
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#drawer").classList.contains("on"))closeCart();else closePV()}});
+
+$("#visitForm").addEventListener("submit",e=>{e.preventDefault();const ok=$("#visitOk");
+ if(!$("#vn").value.trim()||!$("#vp").value.trim()){ok.textContent="أدخل الاسم ورقم الجوال لنتمكن من التواصل معك.";ok.classList.add("on");return}
+ ok.textContent="استلمنا طلب المعاينة لقطعة «"+$("#vs").value+"» في "+$("#vc").value+". سنتواصل معك لتحديد الموعد. (موقع تجريبي — لم يُرسل الطلب فعليًا.)";ok.classList.add("on");e.target.reset()});
+
+const v=$("#vid"),pb=$("#playBtn");
+const icoPause='<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.2" height="12"/><rect x="8.8" y="1" width="3.2" height="12"/></svg>',icoPlay='<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M11.5 7 3 12.5v-11z"/></svg>';
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){v.pause();v.removeAttribute("autoplay");pb.innerHTML=icoPlay;pb.setAttribute("aria-label","تشغيل الفيديو")}
+pb.onclick=()=>{if(v.paused){v.play().catch(()=>{});pb.innerHTML=icoPause;pb.setAttribute("aria-label","إيقاف الفيديو مؤقتًا")}else{v.pause();pb.innerHTML=icoPlay;pb.setAttribute("aria-label","تشغيل الفيديو")}};
+
+const obj=$("#obj"),sc=document.querySelector(".hero");
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(pointer:fine)").matches){
+ sc.addEventListener("pointermove",e=>{const r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  obj.style.setProperty("--ry",(-18+x*22).toFixed(2)+"deg");obj.style.setProperty("--rx",(6-y*10).toFixed(2)+"deg");obj.style.setProperty("--gl",(x*60).toFixed(1)+"deg")});
+ sc.addEventListener("pointerleave",()=>{obj.style.setProperty("--ry","-18deg");obj.style.setProperty("--rx","6deg");obj.style.setProperty("--gl","0deg")});}
+const mb=$("#menuBtn"),mn=$("#mnav");mb.onclick=()=>{const o=mn.classList.toggle("on");mb.setAttribute("aria-expanded",o)};mn.addEventListener("click",e=>{if(e.target.closest("a")){mn.classList.remove("on");mb.setAttribute("aria-expanded","false")}});
+const top=$("#top");addEventListener("scroll",()=>top.classList.toggle("solid",scrollY>60),{passive:true});
+renderCart();route();
+}
+</script>
+</body>
+</html>
